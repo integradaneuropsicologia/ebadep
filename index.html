@@ -6,39 +6,168 @@
 <title>EBADEP-A</title>
 <style>
   :root{
-    --bg:#0e1625; --card:#14213b; --line:#2b3f66;
-    --text:#f8fafc; --muted:#cbd5e1;
-    --pri:#6d28d9; --ok:#10b981; --err:#ef4444; --warn:#f59e0b;
-    --chip:#0b1220; --chipHover:#0f1a2e;
+    /* TEMA CLARO (padrão) */
+    --bg:#f3f4f6;
+    --card:#ffffff;
+    --line:#e5e7eb;
+    --text:#0f172a;
+    --muted:#6b7280;
+    --pri:#4f46e5;
+    --ok:#16a34a;
+    --err:#b91c1c;
+    --warn:#f59e0b;
+    --surface:#f9fafb;
+    --chip:#eef2ff;
+    --chipHover:#e0e7ff;
+
+    --ok-bg:#ecfdf3;
+    --ok-border:#bbf7d0;
+    --ok-text:#166534;
+    --err-bg:#fef2f2;
+    --err-border:#fecaca;
+    --err-text:#7f1d1d;
+    --warn-bg:#fffbeb;
+    --warn-border:#fef3c7;
+    --warn-text:#92400e;
   }
+
+  /* TEMA ESCURO */
+  [data-theme="dark"]{
+    --bg:#0e1625;
+    --card:#14213b;
+    --line:#2b3f66;
+    --text:#f8fafc;
+    --muted:#cbd5e1;
+    --pri:#6d28d9;
+    --ok:#10b981;
+    --err:#ef4444;
+    --warn:#f59e0b;
+    --surface:#0b1220;
+    --chip:#0b1220;
+    --chipHover:#0f1a2e;
+
+    --ok-bg:#06351f;
+    --ok-border:#0e6c45;
+    --ok-text:#c8ffe3;
+    --err-bg:#3b0d0d;
+    --err-border:#7f1d1d;
+    --err-text:#ffd5d5;
+    --warn-bg:#3a2903;
+    --warn-border:#885e09;
+    --warn-text:#ffe6b0;
+  }
+
   *{box-sizing:border-box}
   html,body{height:100%}
   body{
-    margin:0;background:var(--bg);color:var(--text);
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
     font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu;
-    -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    transition:background .2s ease,color .2s ease;
   }
   .wrap{max-width:1024px;margin:20px auto;padding:0 16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:18px;
+    box-shadow:0 18px 40px rgba(15,23,42,.18);
+  }
   h1{margin:0 0 6px;font-size:1.45rem}
   .muted{color:var(--muted)}
 
+  .header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:12px;
+  }
+  .header-main{flex:1 1 auto}
+  .theme-btn{
+    align-self:flex-start;
+    padding:8px 12px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:transparent;
+    color:var(--text);
+    font-size:.85rem;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    white-space:nowrap;
+  }
+  .theme-btn:hover{background:var(--surface)}
+  @media (max-width:640px){
+    .header{flex-direction:column-reverse;align-items:flex-start}
+  }
+
   .grid-info{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 6px}
   @media (max-width:720px){.grid-info{grid-template-columns:1fr}}
-  .info{background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:12px;padding:12px}
-  .info b{display:block;margin-bottom:4px;color:#e2e8f0}
+  .info{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:12px;
+  }
+  .info b{
+    display:block;
+    margin-bottom:4px;
+    color:var(--muted);
+    font-size:.8rem;
+    text-transform:uppercase;
+    letter-spacing:.03em;
+  }
 
   /* ===== ITENS ===== */
-  .item{display:grid;grid-template-columns:1.25fr auto 1.25fr;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px;background:rgba(0,0,0,.18);margin-bottom:12px}
+  .item{
+    display:grid;
+    grid-template-columns:1.25fr auto 1.25fr;
+    gap:12px;
+    align-items:center;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:12px;
+    background:var(--surface);
+    margin-bottom:12px;
+  }
   .left{font-size:.98rem}
   .right{font-size:.98rem;text-align:right}
-  .scale{display:grid;grid-template-columns:repeat(4, 38px);gap:10px;justify-content:center}
+  .scale{
+    display:grid;
+    grid-template-columns:repeat(4, 38px);
+    gap:10px;
+    justify-content:center;
+  }
 
-  /* radios estilizados como círculos (podem lembrar checkboxes) */
-  .dot{position:relative;width:38px;height:38px;border-radius:999px;border:1px solid var(--line);background:var(--chip);display:grid;place-items:center;cursor:pointer;transition:transform .05s ease, border-color .15s ease, background .15s ease}
+  /* radios estilizados como círculos */
+  .dot{
+    position:relative;
+    width:38px;height:38px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:var(--chip);
+    display:grid;
+    place-items:center;
+    cursor:pointer;
+    transition:transform .05s ease, border-color .15s ease, background .15s ease;
+  }
   .dot:hover{border-color:#4f70ff;background:var(--chipHover)}
-  .dot input{appearance:none;-webkit-appearance:none;width:0;height:0;position:absolute;opacity:0}
-  .bullet{width:16px;height:16px;border-radius:999px;border:2px solid #7aa2ff}
+  .dot input{
+    appearance:none;
+    -webkit-appearance:none;
+    width:0;height:0;
+    position:absolute;
+    opacity:0;
+  }
+  .bullet{
+    width:16px;height:16px;
+    border-radius:999px;
+    border:2px solid #7aa2ff;
+  }
   .dot input:checked + .bullet{background:#7aa2ff}
   .dot:focus-within{outline:2px solid #7aa2ff; outline-offset:2px}
 
@@ -49,30 +178,83 @@
   }
 
   .legend{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
-  .pill{display:inline-block;padding:4px 8px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.25);font-size:.86rem}
+  .pill{
+    display:inline-block;
+    padding:4px 8px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:rgba(0,0,0,.02);
+    font-size:.86rem;
+  }
 
   /* Ações */
-  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--pri);border:none;color:#fff;padding:12px 16px;border-radius:12px;cursor:pointer;font-weight:600}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--pri);
+    border:none;
+    color:#fff;
+    padding:12px 16px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:600;
+  }
   .btn.ok{background:var(--ok)}
-  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
+  .btn.ghost{
+    background:transparent;
+    border:1px solid var(--line);
+    color:var(--muted);
+  }
   .btn:disabled{opacity:.6;cursor:not-allowed}
 
   /* Mensagens */
-  .msg{margin:12px 0;padding:12px;border-radius:10px}
-  .okbox{background:#06351f;border:1px solid #0e6c45;color:#c8ffe3}
-  .errbox{background:#3b0d0d;border:1px solid #7f1d1d;color:#ffd5d5}
-  .warnbox{background:#3a2903;border:1px solid #885e09;color:#ffe6b0}
+  .msg{margin:12px 0;padding:12px;border-radius:10px;font-size:.9rem}
+  .okbox{
+    background:var(--ok-bg);
+    border:1px solid var(--ok-border);
+    color:var(--ok-text);
+  }
+  .errbox{
+    background:var(--err-bg);
+    border:1px solid var(--err-border);
+    color:var(--err-text);
+  }
+  .warnbox{
+    background:var(--warn-bg);
+    border:1px solid var(--warn-border);
+    color:var(--warn-text);
+  }
 
   /* Progresso */
-  .progress{height:10px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;overflow:hidden}
-  .bar{height:100%;width:0%;background:linear-gradient(90deg, #6d28d9, #10b981)}
+  .progress{
+    height:10px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:999px;
+    overflow:hidden;
+  }
+  .bar{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg, var(--pri), var(--ok));
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="card">
-    <h1>EBADEP-A</h1>
-    <p class="muted">Responda pensando nas <b>últimas duas semanas, incluindo hoje</b>. Em cada linha há duas frases opostas. Marque um dos quatro círculos entre elas, indicando onde você se encontra no momento.</p>
+    <div class="header">
+      <div class="header-main">
+        <h1>EBADEP-A</h1>
+        <p class="muted">
+          Responda pensando nas <b>últimas duas semanas, incluindo hoje</b>. Em cada linha há duas frases opostas.
+          Marque um dos quatro círculos entre elas, indicando onde você se encontra no momento.
+        </p>
+      </div>
+      <button id="themeToggle" class="theme-btn" type="button">🌙 Modo escuro</button>
+    </div>
+
     <div class="legend">
       <span class="pill">Mais próximo da frase da esquerda</span>
       <span class="pill">Leve tendência à esquerda</span>
@@ -109,26 +291,110 @@ const SHEETDB_BASE = "https://sheetdb.io/api/v1/8pmdh33s9fvy8";
 const SHEETS = { PATIENTS:"Patients", TOKENS:"LinkTokens", SCORES:"Scores_EBADEP_A" };
 const CODE = "EBADEP_A";
 const PORTAL_URL = "https://integradaneuropsicologia.github.io/formularios/";
-/* Coluna(s) que liberam o formulário no sheet Patients */
-const RELEASE_KEYS = ["EBADEP_A"]; // pode ajustar o nome da coluna na sua planilha
+const RELEASE_KEYS = ["EBADEP_A"]; // colunas de liberação no Patients
+
+/* ===== TEMA CLARO/ESCURO ===== */
+const THEME_KEY = "ebadep_a_theme";
+function applyTheme(theme){
+  const root = document.documentElement;
+  root.setAttribute("data-theme", theme);
+  const btn = document.getElementById("themeToggle");
+  if(btn){
+    btn.textContent = theme === "dark" ? "☀️ Modo claro" : "🌙 Modo escuro";
+  }
+}
+function initTheme(){
+  let theme = "light";
+  try{
+    const saved = localStorage.getItem(THEME_KEY);
+    if(saved === "dark" || saved === "light") theme = saved;
+  }catch(_){}
+  applyTheme(theme);
+  const btn = document.getElementById("themeToggle");
+  if(btn){
+    btn.addEventListener("click", ()=>{
+      const current = document.documentElement.getAttribute("data-theme") || "light";
+      const next = current === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try{ localStorage.setItem(THEME_KEY, next); }catch(_){}
+    });
+  }
+}
+if(document.readyState === "loading"){
+  document.addEventListener("DOMContentLoaded", initTheme);
+}else{
+  initTheme();
+}
 
 /* ===== HELPERS ===== */
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const onlyDigits = s => (s||"").replace(/\D+/g,"");
 const qs = k => new URLSearchParams(location.search).get(k) || "";
-function setBox(id, text, kind="ok"){ const el=$(id); if(!el) return; el.textContent = text; el.className = "msg " + (kind==="ok"?"okbox":kind==="warn"?"warnbox":"errbox"); el.style.display = "block"; }
-function hideBox(id){ const el=$(id); if(el){ el.style.display="none"; el.textContent=""; } }
-function maskCPF(cpf){ const d = onlyDigits(cpf||""); if(d.length!==11) return cpf||""; return `${d.slice(0,3)}.${d.slice(3,6)}.${d.slice(6,9)}-${d.slice(9)}`; }
-function fmtDateISO(iso){ if(!iso) return ""; const [y,m,d] = iso.split("-"); if(!y||!m||!d) return iso; return `${d}/${m}/${y}`; }
-async function GET(url){ const r=await fetch(url); if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); }
-async function sheetSearch(sheet, params){ const usp = new URLSearchParams(params); return GET(`${SHEETDB_BASE}/search?sheet=${encodeURIComponent(sheet)}&${usp.toString()}`); }
-async function sheetCreate(sheet, row){ const r = await fetch(`${SHEETDB_BASE}?sheet=${encodeURIComponent(sheet)}`, { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ data:[row] }) }); if(!r.ok) throw new Error(await r.text()); return r.json(); }
-async function sheetPatchBy(sheet, column, value, data){ const r = await fetch(`${SHEETDB_BASE}/${encodeURIComponent(column)}/${encodeURIComponent(value)}?sheet=${encodeURIComponent(sheet)}`, { method:"PATCH", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ data }) }); if(!r.ok) throw new Error(await r.text()); return r.json(); }
-function goPortalWithToken(){ const TOKEN = qs("token"); try{ const u = new URL(PORTAL_URL, location.href); u.searchParams.set("token", TOKEN); location.href = u.toString(); }catch(_){ const sep = PORTAL_URL.includes("?") ? "&" : "?"; location.href = PORTAL_URL + sep + "token=" + encodeURIComponent(TOKEN); } }
+
+function setBox(id, text, kind="ok"){
+  const el=$(id); if(!el) return;
+  el.textContent = text;
+  el.className = "msg " + (kind==="ok"?"okbox":kind==="warn"?"warnbox":"errbox");
+  el.style.display = "block";
+}
+function hideBox(id){
+  const el=$(id); if(el){
+    el.style.display="none";
+    el.textContent="";
+  }
+}
+function maskCPF(cpf){
+  const d = onlyDigits(cpf||"");
+  if(d.length!==11) return cpf||"";
+  return `${d.slice(0,3)}.${d.slice(3,6)}.${d.slice(6,9)}-${d.slice(9)}`;
+}
+function fmtDateISO(iso){
+  if(!iso) return "";
+  const [y,m,d] = iso.split("-");
+  if(!y||!m||!d) return iso;
+  return `${d}/${m}/${y}`;
+}
+async function GET(url){
+  const r=await fetch(url);
+  if(!r.ok) throw new Error("HTTP "+r.status);
+  return r.json();
+}
+async function sheetSearch(sheet, params){
+  const usp = new URLSearchParams(params);
+  return GET(`${SHEETDB_BASE}/search?sheet=${encodeURIComponent(sheet)}&${usp.toString()}`);
+}
+async function sheetCreate(sheet, row){
+  const r = await fetch(`${SHEETDB_BASE}?sheet=${encodeURIComponent(sheet)}`, {
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body: JSON.stringify({ data:[row] })
+  });
+  if(!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+async function sheetPatchBy(sheet, column, value, data){
+  const r = await fetch(`${SHEETDB_BASE}/${encodeURIComponent(column)}/${encodeURIComponent(value)}?sheet=${encodeURIComponent(sheet)}`, {
+    method:"PATCH",
+    headers:{ "Content-Type":"application/json" },
+    body: JSON.stringify({ data })
+  });
+  if(!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+function goPortalWithToken(){
+  const TOKEN = qs("token");
+  try{
+    const u = new URL(PORTAL_URL, location.href);
+    u.searchParams.set("token", TOKEN);
+    location.href = u.toString();
+  }catch(_){
+    const sep = PORTAL_URL.includes("?") ? "&" : "?";
+    location.href = PORTAL_URL + sep + "token=" + encodeURIComponent(TOKEN);
+  }
+}
 
 /* ===== ITENS (45) ===== */
-// Cada item: {left:"", right:""}. Edite os textos à vontade.
 const ITEMS = [
   {left:"Não tenho vontade de chorar.", right:"Tenho sentido vontade de chorar."},
   {left:"Tenho me sentido muito bem.", right:"Tenho estado mais angustiado(a)."},
@@ -177,6 +443,18 @@ const ITEMS = [
   {left:"Não costumo sentir culpa.", right:"Venho me sentindo culpado(a) pelos problemas."}
 ];
 
+// Labels da escala 0–3
+const SCALE_LABELS = [
+  "Mais próximo da frase da esquerda",
+  "Leve tendência à esquerda",
+  "Leve tendência à direita",
+  "Mais próximo da frase da direita"
+];
+
+function getScaleLabel(v){
+  return SCALE_LABELS[v] || String(v);
+}
+
 /* ===== RENDER ===== */
 function renderQuestions(){
   const host = $("#qs"); host.innerHTML = "";
@@ -195,9 +473,14 @@ function renderQuestions(){
     mid.className = 'scale';
 
     for(let val=0; val<=3; val++){
-      const lab = document.createElement('label'); lab.className = 'dot'; lab.setAttribute('title', `Marcar ${val}`);
+      const lab = document.createElement('label');
+      lab.className = 'dot';
+      lab.setAttribute('title', getScaleLabel(val));
       const id = `q${qn}_${val}`;
-      lab.innerHTML = `<input type="radio" name="q${qn}" id="${id}" value="${val}" required aria-labelledby="l${qn} r${qn}"><span class="bullet"></span>`;
+      lab.innerHTML = `
+        <input type="radio" name="q${qn}" id="${id}" value="${val}" required aria-labelledby="l${qn} r${qn}">
+        <span class="bullet"></span>
+      `;
       mid.appendChild(lab);
     }
 
@@ -215,17 +498,93 @@ function renderQuestions(){
 let patient=null, tokenRow=null, CPF="";
 const TOKEN = qs("token");
 const STORAGE_KEY = `EBADEP_A_${TOKEN||'anon'}`;
+let startAt = Date.now();
+
+/* ===== PROGRESSO ===== */
+function countAnswered(){
+  let c=0;
+  for(let i=1;i<=ITEMS.length;i++){
+    const qn=String(i).padStart(2,'0');
+    if(document.querySelector(`input[name="q${qn}"]:checked`)) c++;
+  }
+  return c;
+}
+function updateProgress(){
+  const answered = countAnswered();
+  const total = ITEMS.length;
+  const txt = $("#progressText");
+  const bar = $("#bar");
+  if(txt) txt.textContent = `Progresso: ${answered}/${total}`;
+  if(bar) bar.style.width = `${(answered/total)*100}%`;
+}
+
+/* ===== RASCUNHO LOCAL ===== */
+function saveDraft(){
+  const data = {};
+  for(let i=1;i<=ITEMS.length;i++){
+    const qn = String(i).padStart(2,"0");
+    const sel = document.querySelector(`input[name="q${qn}"]:checked`);
+    if(sel) data[`q${qn}`] = Number(sel.value);
+  }
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }catch(e){ console.warn("Sem espaço para salvar rascunho"); }
+}
+function restoreDraft(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return;
+    const data = JSON.parse(raw);
+    for(const [k,v] of Object.entries(data||{})){
+      const el = document.querySelector(`input[name="${k}"][value="${v}"]`);
+      if(el){ el.checked = true; }
+    }
+  }catch(e){ /* ignore */ }
+}
+function clearDraft(){ localStorage.removeItem(STORAGE_KEY); }
+
+/* ===== COLETORES PARA METRICS / QUESTIONS ===== */
+function collectAnswersMap(){
+  const ans = {};
+  for(let i=1;i<=ITEMS.length;i++){
+    const qn = String(i).padStart(2,"0");
+    const sel = document.querySelector(`input[name="q${qn}"]:checked`);
+    ans[qn] = sel ? Number(sel.value) : null;
+  }
+  return ans;
+}
+function collectQuestionsReadable(){
+  const obj = {};
+  for(let i=1;i<=ITEMS.length;i++){
+    const qn = String(i).padStart(2,"0");
+    const item = ITEMS[i-1];
+    const sel = document.querySelector(`input[name="q${qn}"]:checked`);
+    const val = sel ? Number(sel.value) : null;
+    obj[qn] = {
+      left: item.left,
+      right: item.right,
+      value: val,
+      label: val === null ? "" : getScaleLabel(val)
+    };
+  }
+  return obj;
+}
 
 /* ===== BOOT ===== */
 (async function boot(){
   try{
-    if(!TOKEN){ setBox("#alert","Link inválido (sem token). Solicite um novo link.","err"); return; }
+    if(!TOKEN){
+      setBox("#alert","Link inválido (sem token). Solicite um novo link.","err");
+      return;
+    }
 
     const trows = await sheetSearch(SHEETS.TOKENS, { token: TOKEN });
     if(!trows || !trows.length) throw new Error("Token inválido ou expirado.");
     tokenRow = trows[0];
-    if(String(tokenRow.disabled||"não").toLowerCase()==="sim") throw new Error("Token desativado. Peça um novo link.");
-    if(tokenRow.expires_at && new Date(tokenRow.expires_at) < new Date()) throw new Error("Token expirado. Peça um novo link.");
+
+    if(String(tokenRow.disabled||"não").toLowerCase()==="sim")
+      throw new Error("Token desativado. Peça um novo link.");
+    if(tokenRow.expires_at && new Date(tokenRow.expires_at) < new Date())
+      throw new Error("Token expirado. Peça um novo link.");
+
     CPF = onlyDigits(tokenRow.cpf||"");
     if(!CPF) throw new Error("Token sem CPF vinculado.");
 
@@ -234,7 +593,10 @@ const STORAGE_KEY = `EBADEP_A_${TOKEN||'anon'}`;
     patient = prows[0];
 
     const isAllowed = RELEASE_KEYS.some(k => String(patient[k]||"").trim().toLowerCase()==="sim");
-    if(!isAllowed){ setBox("#alert","Este formulário não está liberado para você.","err"); return; }
+    if(!isAllowed){
+      setBox("#alert","Este formulário não está liberado para você.","err");
+      return;
+    }
 
     // Já respondeu?
     const doneKeys = RELEASE_KEYS.map(k => `${k}_FEITO`);
@@ -242,7 +604,8 @@ const STORAGE_KEY = `EBADEP_A_${TOKEN||'anon'}`;
     const already = await sheetSearch(SHEETS.SCORES, { cpf: CPF, code: CODE });
     if(anyDoneFlag || (already && already.length)){
       setBox("#alert","Você já respondeu este formulário. Voltando ao portal…","ok");
-      setTimeout(goPortalWithToken, 1200); return;
+      setTimeout(goPortalWithToken, 1200);
+      return;
     }
 
     // Render
@@ -255,6 +618,8 @@ const STORAGE_KEY = `EBADEP_A_${TOKEN||'anon'}`;
     $("#form").style.display = "block";
     $("#progressWrap").style.display = "block";
     hideBox("#alert");
+
+    startAt = Date.now();
 
     devChecks();
 
@@ -281,57 +646,87 @@ function renderPatientInfo(){
   }
 }
 
-/* ===== RASCUNHO LOCAL ===== */
-function saveDraft(){
-  const data = {};
-  for(let i=1;i<=ITEMS.length;i++){
-    const qn = String(i).padStart(2,"0");
-    const sel = document.querySelector(`input[name="q${qn}"]:checked`);
-    if(sel) data[`q${qn}`] = Number(sel.value);
-  }
-  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }catch(e){ console.warn("Sem espaço para salvar rascunho"); }
-}
-function restoreDraft(){
-  try{
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if(!raw) return;
-    const data = JSON.parse(raw);
-    for(const [k,v] of Object.entries(data||{})){
-      const el = document.querySelector(`input[name="${k}"][value="${v}"]`);
-      if(el){ el.checked = true; }
-    }
-  }catch(e){ /* ignore */ }
-}
-function clearDraft(){ localStorage.removeItem(STORAGE_KEY); }
-
-function countAnswered(){ let c=0; for(let i=1;i<=ITEMS.length;i++){ const qn=String(i).padStart(2,'0'); if(document.querySelector(`input[name="q${qn}"]:checked`)) c++; } return c; }
-function updateProgress(){ const answered = countAnswered(); const total = ITEMS.length; $("#progressText").textContent = `Progresso: ${answered}/${total}`; $("#bar").style.width = `${(answered/total)*100}%`; }
-
 /* ===== EVENTOS DE UI ===== */
-addEventListener('change', (e)=>{ if(e.target && e.target.matches('input[type="radio"][name^="q"]')){ saveDraft(); updateProgress(); } });
-$("#btnSave").addEventListener('click', ()=>{ saveDraft(); setBox('#msg','Rascunho salvo neste dispositivo.','ok'); });
-$("#clearDraft").addEventListener('click', ()=>{ clearDraft(); setBox('#msg','Rascunho apagado.','warn'); });
+addEventListener('change', (e)=>{
+  if(e.target && e.target.matches('input[type="radio"][name^="q"]')){
+    saveDraft();
+    updateProgress();
+  }
+});
+$("#btnSave").addEventListener('click', ()=>{
+  saveDraft();
+  setBox('#msg','Rascunho salvo neste dispositivo.','ok');
+});
+$("#clearDraft").addEventListener('click', ()=>{
+  clearDraft();
+  setBox('#msg','Rascunho apagado.','warn');
+});
 
 /* ===== SUBMIT ===== */
 let sending=false;
 $("#form").addEventListener("submit", async (e)=>{
-  e.preventDefault(); if(sending) return; sending = true; hideBox("#msg");
-  const btn = $("#btnSubmit"); const originalText = btn.textContent; btn.disabled = true; btn.textContent = "Enviando…";
+  e.preventDefault();
+  if(sending) return;
+  sending = true;
+  hideBox("#msg");
+
+  const btn = $("#btnSubmit");
+  const originalText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "Enviando…";
+
   try{
     if(!patient) throw new Error("Sessão inválida. Recarregue o link.");
+
+    // Validação: todas respondidas + lista de faltantes
+    const missing = [];
+    let firstMissingRow = null;
+
+    for(let i=1;i<=ITEMS.length;i++){
+      const qn = String(i).padStart(2,"0");
+      const sel = document.querySelector(`input[name="q${qn}"]:checked`);
+      if(!sel){
+        missing.push(i);
+        if(!firstMissingRow){
+          const row = document.querySelector(`.item[data-q="${i}"]`);
+          if(row) firstMissingRow = row;
+        }
+      }
+    }
+
+    if(missing.length){
+      if(firstMissingRow){
+        firstMissingRow.scrollIntoView({behavior:'smooth', block:'center'});
+      }
+      throw new Error(`Você ainda não respondeu os itens: ${missing.join(", ")}.`);
+    }
+
+    // Segurança extra: checa se já existe score (duplo clique)
+    const again = await sheetSearch(SHEETS.SCORES, { cpf: CPF, code: CODE });
+    if(again && again.length){
+      setBox("#msg","Este formulário já foi enviado anteriormente. Voltando ao portal…","ok");
+      setTimeout(goPortalWithToken, 1100);
+      return;
+    }
 
     // Coleta e soma (0..3 por item)
     let total = 0;
     for(let i=1;i<=ITEMS.length;i++){
       const qn = String(i).padStart(2,"0");
       const sel = document.querySelector(`input[name="q${qn}"]:checked`);
-      if(!sel){
-        const row = document.querySelector(`.item[data-q="${i}"]`);
-        if(row) row.scrollIntoView({behavior:'smooth', block:'center'});
-        throw new Error(`Responda a questão ${i}.`);
-      }
       total += Number(sel.value);
     }
+
+    const answersMap = collectAnswersMap();
+    const questionsReadable = collectQuestionsReadable();
+    const durationSec = Math.round((Date.now() - startAt)/1000);
+
+    const metricsObj = {
+      total,
+      duration_sec: durationSec,
+      answers: answersMap,
+      answers_readable: questionsReadable
+    };
 
     await sheetCreate(SHEETS.SCORES, {
       result_id: `${patient.cpf}_${CODE}_${Date.now()}`,
@@ -341,14 +736,19 @@ $("#form").addEventListener("submit", async (e)=>{
       source: "paciente",
       submitted_at: new Date().toISOString(),
       total: total,
-      categoria: "",   // não utilizado neste teste
-      metrics: ""      // não utilizado neste teste
+      categoria: "",                    // EBADEP-A: sem categorização automática aqui
+      metrics: "",
+      questions: JSON.stringify(questionsReadable)
     });
 
-    // Marca como feito (se existir a coluna _FEITO)
+    // Marca como feito
     const doneUpdates = {};
-    RELEASE_KEYS.map(k=>`${k}_FEITO`).forEach(k=>{ if(k in patient) doneUpdates[k] = "sim"; });
-    if(Object.keys(doneUpdates).length===0) doneUpdates[`${RELEASE_KEYS[0]}_FEITO`] = "sim";
+    RELEASE_KEYS.map(k=>`${k}_FEITO`).forEach(k=>{
+      if(k in patient) doneUpdates[k] = "sim";
+    });
+    if(Object.keys(doneUpdates).length===0){
+      doneUpdates[`${RELEASE_KEYS[0]}_FEITO`] = "sim";
+    }
     await sheetPatchBy(SHEETS.PATIENTS, "cpf", patient.cpf, doneUpdates);
 
     clearDraft();
@@ -358,12 +758,18 @@ $("#form").addEventListener("submit", async (e)=>{
   }catch(err){
     console.error(err);
     setBox("#msg", err.message || "Falha ao enviar. Tente novamente.", "err");
-    sending = false; btn.disabled = false; btn.textContent = originalText;
+    sending = false;
+    btn.disabled = false;
+    btn.textContent = originalText;
   }
 });
 
 /* ===== DEV CHECKS ===== */
-function devChecks(){ if(ITEMS.length !== 45){ console.warn(`ITEMS possui ${ITEMS.length} itens, esperado 45.`); } }
+function devChecks(){
+  if(ITEMS.length !== 45){
+    console.warn(`ITEMS possui ${ITEMS.length} itens, esperado 45.`);
+  }
+}
 </script>
 </body>
 </html>
